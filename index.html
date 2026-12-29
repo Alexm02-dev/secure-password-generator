@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="header">
+        <h1>Password Generator</h1>
+        <p class="subtitle">Cryptographically secure using Web Crypto API</p>
+      </header>
+
+      <div class="output-box">
+        <input id="passwordOutput" type="text" readonly aria-label="Generated password" />
+        <button id="copyBtn" class="btn-copy">Copy</button>
+      </div>
+
+      <div class="strength-row">
+        <div class="strength-track">
+          <div id="strengthFill" class="strength-fill"></div>
+        </div>
+        <span id="strengthText" class="strength-text">—</span>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <label for="lengthRange">Length</label>
+          <strong id="lengthValue">16</strong>
+        </div>
+        <input id="lengthRange" type="range" min="8" max="64" value="16" />
+      </div>
+
+      <div class="options">
+        <label class="opt"><input id="optUpper" type="checkbox" checked /> Uppercase (A–Z)</label>
+        <label class="opt"><input id="optLower" type="checkbox" checked /> Lowercase (a–z)</label>
+        <label class="opt"><input id="optNumbers" type="checkbox" checked /> Numbers (0–9)</label>
+        <label class="opt"><input id="optSymbols" type="checkbox" checked /> Symbols (!@#$%)</label>
+        <label class="opt span-2"><input id="optNoAmbiguous" type="checkbox" /> Exclude ambiguous (0, O, l, 1, I)</label>
+      </div>
+
+      <button id="generateBtn" class="btn-primary">Generate New Password</button>
+    </section>
+
+    <section class="card history-card">
+      <div class="history-header">
+        <h2>Recent Passwords</h2>
+        <button id="clearHistory" class="btn-ghost">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
